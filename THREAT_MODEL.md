@@ -24,6 +24,6 @@ TB5 ingest/RAG/cache; TB6 supply chain.
 | 14 | Diagnosis | Confident wrong RCA | LLM09 | Citations required, confidence cap, "inconclusive" | Done |
 | 15 | Cost | Denial of wallet | LLM10 | Rate limit, token budget, max_tokens, model cascade, trimmed prompts | Done |
 | 16 | Supply chain | Malicious model/deps | LLM03 | Pin hashes, safetensors only | Design |
-| 17 | Audit | Repudiation | T8 | Hash-chained append-only log | Done |
+| 17 | Audit | Repudiation | T8 | Append-only audit log | Partial |
 | 18 | Human on-call | Approval fatigue | T10, T15 | Severity grouping, show uncertainty | Design |
 | 19 | LLM provider | Data retention | LLM02 | Synthetic data in POC; ZDR/region in prod | Design |

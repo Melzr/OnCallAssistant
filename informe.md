@@ -35,7 +35,7 @@ flowchart LR
 | **Verificador** (Sonnet) | Chequeos determinísticos (ids de evidencia y citas válidos, citas coherentes con la categoría, nivel de confianza) más una revisión semántica del LLM. |
 | **Responder** | Entrega la mitigación copiada del runbook vigente, sin parafrasear. Si no hay evidencia suficiente, responde `inconclusive`. |
 | **RAG** | BM25 sobre texto enriquecido con metadatos, filtros duros (ACL y estado vigente), filtro blando por servicio y grafo de dependencias, expansión por `related_to` y re-ranking por fecha, servicio, tipo y categoría. Cada chunk tiene id `doc_id#seccion`. |
-| **Seguridad** | Filtro de inyección, contenido no confiable envuelto en `<untrusted>`, redacción de secretos, RBAC, auditoría con hashes, presupuesto de tokens y límite de reintentos. |
+| **Seguridad** | Filtro de inyección, contenido no confiable envuelto en `<untrusted>`, redacción de secretos, RBAC, log de auditoría, presupuesto de tokens y límite de reintentos. |
 | **Caché y recorte de prompt** | Caché en memoria (TTL 600 s) solo para respuestas aprobadas, solo los 4 documentos mejor puntuados más los citados, truncados a 1200 caracteres. |
 | **Trazabilidad** | Callback de LangChain que registra modelo, tokens, latencia y herramientas (nunca el texto de los prompts), hacia el log de auditoría y LangSmith. |
 

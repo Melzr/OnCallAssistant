@@ -46,7 +46,7 @@ Scenarios: `db_pool_exhaustion` (payments-service), `bad_deploy` (orders-service
 
 Implemented: FastAPI (`/ask`, `/audit/{id}`), 4 agents, simulator, BM25 retriever with
 metadata (hard ACL/status filters, soft service filter, related-doc expansion, metadata rerank, enriched index
-text), injection filter, redaction, hash-chained audit, response cache, rate limit.
+text), injection filter, redaction, audit log, response cache, rate limit.
 
 See `THREAT_MODEL.md` for the attack-surface analysis.
 
@@ -73,7 +73,7 @@ Audit trail: `var/audit.jsonl`, or `GET /audit/{incident_id}` with an admin key.
 Agents run as nodes of a LangGraph `StateGraph` (`app/graph.py`): `triage -> gather -> investigate <-> verify -> respond`. The verify-to-investigate loop is a conditional edge bounded by `MAX_VERIFY_ROUNDS` and the token budget. LLM calls use `ChatAnthropic` (`app/llm.py`); evidence tools are LangChain `StructuredTool`s.
 
 Traceability:
-- A callback handler (`app/tracing.py`) records every LLM call (model, tokens, latency, stop reason) and tool call into the hash-chained audit log (and the in-process `trace`). Prompt text is never stored there.
+- A callback handler (`app/tracing.py`) records every LLM call (model, tokens, latency, stop reason) and tool call into the audit log (and the in-process `trace`). Prompt text is never stored there.
 - `POST /ask` omits `trace` by default. It is included only when the caller is an admin and passes `?debug=true`; that access is itself recorded in the audit log as `trace_returned`.
 - Set `LANGSMITH_API_KEY` to also send full runs to LangSmith (project `oncall-assistant`, tagged with `incident_id`). Prompts and incident data leave the machine, so keep it unset for sensitive data.
 

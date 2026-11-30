@@ -59,4 +59,4 @@ def ask(req: AskRequest, debug: bool = False, user: dict = Depends(current_user)
 def audit(incident_id: str, user: dict = Depends(current_user), orch: Orchestrator = Depends(orchestrator)):
     if user["role"] != "admin":
         raise HTTPException(403, "admin only")
-    return {"chain_valid": orch.audit.verify(), "events": orch.audit.read(incident_id)}
+    return {"events": orch.audit.read(incident_id)}

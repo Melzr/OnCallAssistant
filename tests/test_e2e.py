@@ -30,7 +30,6 @@ def test_cache_hit_second_time(orch, alice):
     assert orch.handle(alice, req).cached
 
 
-def test_audit_chain(orch, alice):
+def test_audit_events(orch, alice):
     a = orch.handle(alice, AskRequest(question="payments-service errors", service="payments-service"))
-    assert orch.audit.verify()
     assert {e["event"] for e in orch.audit.read(a.incident_id)} >= {"plan", "hypothesis", "critique", "final"}
