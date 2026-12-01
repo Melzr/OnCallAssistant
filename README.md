@@ -1,4 +1,4 @@
-# OnCall Assistant
+# On-Call Assistant
 
 Multi-agent incident response assistant (POC). Given a question from an on-call engineer, it gathers metrics, logs and
 deploys from a simulated environment, retrieves runbooks/postmortems with a metadata-aware RAG, proposes a
